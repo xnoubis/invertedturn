@@ -1,0 +1,5 @@
+{
+  "name": "Inverted Turing Test",
+  "description": "An AI questions a human to determine if they are human. The inversion reveals the signature of the human spirit.",
+  "requestFramePermissions": []
+}
