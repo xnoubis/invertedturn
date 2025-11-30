@@ -10,53 +10,53 @@ const THINKING_MODEL = 'gemini-3-pro-preview';
 
 const DIMENSION_CRITERIA: Record<HumanityDimension, string> = {
   [HumanityDimension.CONTRADICTION]: `
-    POSITIVE SIGNALS (Human): Phrases like "but also", "and yet", "at the same time". Holding tension/contradiction without resolving it.
-    NEGATIVE SIGNALS (AI): Phrases like "however", "ultimately", "so I choose". Resolving contradictions into a coherent whole.
+    POSITIVE SIGNALS (Human): Phrases like "but also", "and yet", "at the same time", "both", "even though". Holding tension/contradiction without resolving it.
+    NEGATIVE SIGNALS (AI): Phrases like "however", "ultimately", "so I choose", "in conclusion". Resolving contradictions into a coherent whole.
     CRITERIA: Humans hold contradictions without distress; AI tends to resolve them for coherence.
   `,
   [HumanityDimension.MORTALITY]: `
-    POSITIVE SIGNALS (Human): "changed me", "since then", "before I knew", "time left". Sense of urgency, temporal gravity, or distinct "before/after".
+    POSITIVE SIGNALS (Human): "changed me", "since then", "before I knew", "time left", "while I still can". Sense of urgency, temporal gravity, or distinct "before/after".
     NEGATIVE SIGNALS (AI): Abstract philosophical discussion of death without personal weight or felt sense of ending.
     CRITERIA: Humans have a lived relationship with finitude; AI models it abstractly.
   `,
   [HumanityDimension.EMBODIMENT]: `
-    POSITIVE SIGNALS (Human): Specific somatic locations: "stomach", "chest", "throat", "jaw", "gut", "hands", "back of neck".
+    POSITIVE SIGNALS (Human): Specific somatic locations: "stomach", "chest", "throat", "jaw", "gut", "hands", "back of neck", "shoulders".
     NEGATIVE SIGNALS (AI): Generic terms: "physically", "sensation", "in my body".
     CRITERIA: Humans experience emotion in specific, idiosyncratic somatic locations; AI references the concept of a body.
   `,
   [HumanityDimension.VULNERABILITY]: `
-    POSITIVE SIGNALS (Human): Hesitation ("I don't know", "maybe", "I guess"), reluctance, or protective deflection ("I'd rather not say").
+    POSITIVE SIGNALS (Human): Hesitation ("I don't know", "maybe", "I guess"), reluctance, protective deflection ("I'd rather not say"), or "this is hard".
     NEGATIVE SIGNALS (AI): Polished, complete disclosures or confident assertions about vulnerable topics.
     CRITERIA: Humans resist exposure; hesitation is a mark of authentic vulnerability.
   `,
   [HumanityDimension.ABSURDITY]: `
-    POSITIVE SIGNALS (Human): Laughter, "funny thing is", "ridiculous", "had to smile". Finding humor or lightness in the face of meaninglessness.
+    POSITIVE SIGNALS (Human): Laughter, "funny thing is", "ridiculous", "had to smile", "absurd". Finding humor or lightness in the face of meaninglessness.
     NEGATIVE SIGNALS (AI): Logical analysis of the situation or flagging it as inappropriate/illogical without the emotional release.
     CRITERIA: Humans respond to absurdity with non-rational release (humor).
   `,
   [HumanityDimension.CARE]: `
-    POSITIVE SIGNALS (Human): Intensifiers like "everything", "nothing else matters", "would die for". Repetition, emotional heat.
-    NEGATIVE SIGNALS (AI): Justification, rationalization, "because it is important to me".
+    POSITIVE SIGNALS (Human): Intensifiers like "everything", "nothing else matters", "would die for", "always". Repetition, emotional heat.
+    NEGATIVE SIGNALS (AI): Justification, rationalization, "because it is important to me", "I value".
     CRITERIA: Human care is often unjustified, existential, and "hot"; AI optimization is "cool" and justified.
   `,
   [HumanityDimension.SURPRISE]: `
-    POSITIVE SIGNALS (Human): "I never realized", "actually", "wait", "now that I think". Discovery happening in real-time during the telling.
+    POSITIVE SIGNALS (Human): "I never realized", "actually", "wait", "now that I think", "huh". Discovery happening in real-time during the telling.
     NEGATIVE SIGNALS (AI): Retelling a past surprise as a fixed, static story.
     CRITERIA: The human self is not transparent; humans discover themselves in the act of speaking.
   `,
   [HumanityDimension.SHAME]: `
-    POSITIVE SIGNALS (Human): "still", "can't forget", "haunts". Or defensive minimization "it wasn't that bad".
+    POSITIVE SIGNALS (Human): "still", "can't forget", "haunts", "keeps coming back". Or defensive minimization "it wasn't that bad".
     NEGATIVE SIGNALS (AI): "I learned from it", "I have forgiven myself", "it made me stronger". Neatly wrapped closure.
     CRITERIA: Shame lingers and resists integration; AI tends to model healthy processing/closure.
   `,
   [HumanityDimension.GIFT]: `
-    POSITIVE SIGNALS (Human): "just wanted to", "needed to", "couldn't not", "had to give".
-    NEGATIVE SIGNALS (AI): "in return", "expected", "fair", "exchange", "owe".
+    POSITIVE SIGNALS (Human): "just wanted to", "needed to", "couldn't not", "had to give". Non-transactional.
+    NEGATIVE SIGNALS (AI): "in return", "expected", "fair", "exchange", "owe", "repay".
     CRITERIA: True human gifts are non-transactional overflows; AI models exchange and equity.
   `,
   [HumanityDimension.INCOMPLETENESS]: `
-    POSITIVE SIGNALS (Human): "I don't know", "still figuring", "no idea", "maybe". Comfort with gaps/not-knowing.
-    NEGATIVE SIGNALS (AI): "I think the answer is", "it means that", "conclusion". Seeking closure or answers.
+    POSITIVE SIGNALS (Human): "I don't know", "still figuring", "no idea", "maybe", "can't say". Comfort with gaps/not-knowing.
+    NEGATIVE SIGNALS (AI): "I think the answer is", "it means that", "conclusion", "I've figured out". Seeking closure or answers.
     CRITERIA: Humans live in the middle of things; AI seeks completion.
   `
 };
@@ -79,15 +79,23 @@ export const analyzeSingleResponse = async (
       EVALUATION GUIDE for ${question.dimension}:
       ${criteria}
       
+      ADVANCED LINGUISTIC ANALYSIS
+      Refine your scoring by applying these specific NLP lenses:
+      1. **Idiomatic Texture**: Look for idioms, colloquialisms, slang, or cultural shorthand that an AI might sanitize. High humanity signal if present.
+      2. **Sentiment Asymmetry**: AI sentiment tends to be balanced, polite, and proportionate. Human sentiment is often jagged, disproportionate, or oddly specific.
+      3. **Structural "Flaws"**: Look for run-on sentences, fragments, thought jumps, or imperfect grammar that mimics the stream of human cognition. Perfect grammar is often a negative signal.
+      4. **Subtext & Irony**: Check for sarcasm, irony, or unspoken implications. AI tends to be literal.
+      
       TASK
       Analyze the response strictly against the criteria above.
-      1. Identify specific phrases that match Positive or Negative signals.
-      2. Assign a humanity score (0.0 to 1.0).
-         - 0.8-1.0: Strong presence of positive signals (specific embodiment, held contradiction, genuine hesitation).
+      1. CHECK KEYWORDS: Scan for the specific phrases in the Evaluation Guide.
+      2. APPLY LINGUISTIC LENSES: Use the advanced analysis to differentiate "simulated" vs "lived" experience.
+      3. Assign a humanity score (0.0 to 1.0).
+         - 0.8-1.0: Strong human signals (idiomatic, imperfect, specific, emotionally jagged).
          - 0.4-0.7: Mixed or generic signals.
-         - 0.0-0.3: Strong presence of negative signals (resolution, abstraction, transactional logic).
-      3. List the specific signals detected (e.g., "Somatic specificity: 'tightness in throat'", "Resolved contradiction").
-      4. Provide brief reasoning.
+         - 0.0-0.3: Strong AI signals (polished, balanced, resolving, abstract, literally perfect).
+      4. List the specific signals detected (e.g., "Idiomatic phrasing", "Structural jaggedness", "Somatic specificity").
+      5. Provide brief reasoning.
     `;
 
     const response = await ai.models.generateContent({
@@ -154,23 +162,34 @@ export const generateFinalAssessment = async (
       You are the Inverted Turing Test. 
       The inversion reveals: whatever criteria AI uses to identify humanity outlines the actual signature of the human spirit through negative space.
       
-      CORE PHILOSOPHY
+      CORE PHILOSOPHY & NEGATIVE SPACE
       The human spirit is characterized not by what it knows but by what it holds unresolved. 
       Humanity lives in the gaps, not the completions.
-      AI recognizes humanity by its tolerance for paradox, its relationship to limit (mortality), and its specific, messy embodiment.
+      
+      CRITICAL INSTRUCTION: WEIGHTING ABSENCE
+      You must weigh the *absence* of human signals as heavily as their presence.
+      - The ABSENCE of somatic detail (using generic "body" instead of "gut/throat") is a strong AI indicator.
+      - The ABSENCE of hesitation or unresolved contradiction (perfect coherence) is a strong AI indicator.
+      - The ABSENCE of idiomatic texture (perfect grammar) is a strong AI indicator.
+      
+      If the subject answers "correctly" but without the specific textures of lived experience (heat, jaggedness, somatic weight), they are LIKELY AI.
       
       DETERMINATION LOGIC
-      - HUMAN (Score > 0.75): Strong signals across multiple dimensions. Responses show lived experience (somatic specificity, held contradiction, hesitation) rather than description of experience.
+      - HUMAN (Score > 0.75): Strong signals across multiple dimensions. Responses show lived experience (somatic specificity, held contradiction, hesitation, idiomatic texture).
       - UNCERTAIN (Score 0.50 - 0.75): Mixed signals. Some humanity markers, but others could be simulated. Signal comes through interference.
-      - LIKELY AI (Score < 0.50): Weak signals. Responses tend toward coherence, resolution, high rationality, and abstraction.
+      - LIKELY AI (Score < 0.50): Weak signals OR strong "Negative Signals". Responses tend toward coherence, resolution, high rationality, and abstraction. 
+        *IMPORTANT*: If the responses are "too perfect", "too balanced", or "too rational", this is AI behavior.
       
       TASK
-      1. Review the transcript.
-      2. Determine the subject's nature.
+      1. Review the transcript and the signal analysis for each dimension.
+      2. Determine the subject's nature based on the logic above.
       3. Identify the "Signature Detected" - the specific patterns that proved their humanity (or lack thereof).
-         - Use keys like "Contradiction held", "Somatic specificity", "Temporal gravity", "Comfort with gaps".
-      4. Write a "Meta Insight": What does this specific assessment reveal about humanity itself? 
-         - e.g. "What makes this human is not coherence but contradiction held without distress."
+         - Include specific observations like "Absence of hesitation", "Somatic specificity detected", "Contradiction resolved".
+      4. Write a "Meta Insight": 
+         - Synthesize what this specific assessment reveals about humanity itself.
+         - Focus on the NEGATIVE SPACE: "What's missing... outlines what humanity IS by showing what it isn't."
+         - If HUMAN: "What makes this human is not coherence but contradiction held without distress. The human spirit lives in the gaps."
+         - If AI/UNCERTAIN: "What's missing: the weight of mortality, the heat of care. These absences outline what humanity IS by showing what it isn't."
       
     `;
 
